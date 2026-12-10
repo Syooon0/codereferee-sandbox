@@ -1,0 +1,25 @@
+diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml
+new file mode 100644
+index 0000000..dafec50
+--- /dev/null
++++ b/.codereferee/validation.yaml
+@@ -0,0 +1,7 @@
++version: 1
++service:
++  dockerfile: Dockerfile
++  buildContext: .
++  port: 8080
++  healthPath: /hi
++  replicas: 1
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..84c10e5
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,6 @@
++FROM ruby:3.3-slim
++WORKDIR /app
++RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document
++COPY hi.rb .
++EXPOSE 8080
++ENTRYPOINT ["/bin/sh", "-c", "sleep 24; exec ruby hi.rb -o 0.0.0.0 -p 8080"]

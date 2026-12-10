@@ -1,0 +1,99 @@
+{
+  "stack": "ruby",
+  "delay_seconds": 24,
+  "repeat": 3,
+  "request": {
+    "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+    "branch": "master",
+    "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+    "requestId": "boundary-ruby-24s-3",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": null,
+    "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..84c10e5\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "5328aced55b1f4fc573ff4234986c678649fe2a2ad634bc9d48c046e02dddaba",
+  "http_evidence_only": {
+    "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+    "schemaVersion": "chaos-v1",
+    "observationStatus": "observed",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMillis": 162968,
+    "infraError": null,
+    "chaosMode": "litmus_pod_delete",
+    "probeTransport": "in_cluster_http",
+    "serviceCheckAttempted": true,
+    "chaos_observation": {
+      "type": "pod_delete",
+      "kill_method": "litmus_pod_delete",
+      "recovered": true,
+      "started_at": "2026-12-10T15:52:11.219922Z",
+      "recovered_at": "2026-12-10T15:53:33.412207Z",
+      "recovery_seconds": 24.55,
+      "recovery_measurement": "first_failed_http_request_to_first_success_after_last_failure; 0 when no HTTP outage was sampled",
+      "target_configuration": {
+        "replicas": 1,
+        "readiness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 3,
+          "success_threshold": 1
+        },
+        "liveness_probe": null,
+        "startup_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 90,
+          "success_threshold": 1
+        },
+        "termination_grace_period_seconds": 10
+      },
+      "target_pod_uid": "3b87d859-9b57-4e45-a28f-41324435dc1d",
+      "replacement_pod_uid": "5e905f23-e1fb-4ad7-b922-078c9a568acd",
+      "abort_condition": {
+        "triggered": false,
+        "reason": null
+      },
+      "experiment_duration_seconds": 82.32
+    },
+    "baseline": {
+      "metrics": {
+        "availability": 1.0,
+        "p95_latency_ms": 2.74,
+        "error_rate": 0.0,
+        "probe_count": 20,
+        "success_count": 20,
+        "failure_count": 0,
+        "error_rate_denominator": "baseline in-cluster probe attempts only; setup/readiness excluded",
+        "cpu_usage_percent": null,
+        "memory_usage_mb": null,
+        "restart_count": 0
+      }
+    },
+    "metrics": {
+      "availability": 0.8153846153846154,
+      "p95_latency_ms": 5.23,
+      "error_rate": 0.18461538461538463,
+      "probe_count": 65,
+      "success_count": 53,
+      "failure_count": 12,
+      "error_rate_denominator": "all measured in-cluster probe attempts during baseline, experiment, and recovery; setup/readiness excluded",
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "restart_count": 0
+    },
+    "source": {
+      "real_execution_observed": true,
+      "http_observation_available": true,
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": null
+}

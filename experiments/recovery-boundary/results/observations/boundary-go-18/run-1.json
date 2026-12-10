@@ -1,0 +1,99 @@
+{
+  "stack": "go",
+  "delay_seconds": 18,
+  "repeat": 1,
+  "request": {
+    "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+    "branch": "master",
+    "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+    "requestId": "boundary-go-18s-1",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": null,
+    "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..c080723\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec /server\"]\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "1f1da54598cb873afe0be66df030f55eebdb75ae081d214f3cad7e4db8d9e10c",
+  "http_evidence_only": {
+    "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+    "schemaVersion": "chaos-v1",
+    "observationStatus": "observed",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMillis": 180989,
+    "infraError": null,
+    "chaosMode": "litmus_pod_delete",
+    "probeTransport": "in_cluster_http",
+    "serviceCheckAttempted": true,
+    "chaos_observation": {
+      "type": "pod_delete",
+      "kill_method": "litmus_pod_delete",
+      "recovered": true,
+      "started_at": "2026-12-10T15:46:40.512033Z",
+      "recovered_at": "2026-12-10T15:48:12.992492Z",
+      "recovery_seconds": 20.48,
+      "recovery_measurement": "first_failed_http_request_to_first_success_after_last_failure; 0 when no HTTP outage was sampled",
+      "target_configuration": {
+        "replicas": 1,
+        "readiness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 3,
+          "success_threshold": 1
+        },
+        "liveness_probe": null,
+        "startup_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 90,
+          "success_threshold": 1
+        },
+        "termination_grace_period_seconds": 10
+      },
+      "target_pod_uid": "0353654f-cbd3-46b6-8dd3-8fef7d17215f",
+      "replacement_pod_uid": "f8223faf-eb87-40c2-9dc9-4ddf8d057394",
+      "abort_condition": {
+        "triggered": false,
+        "reason": null
+      },
+      "experiment_duration_seconds": 92.61
+    },
+    "baseline": {
+      "metrics": {
+        "availability": 1.0,
+        "p95_latency_ms": 1.95,
+        "error_rate": 0.0,
+        "probe_count": 20,
+        "success_count": 20,
+        "failure_count": 0,
+        "error_rate_denominator": "baseline in-cluster probe attempts only; setup/readiness excluded",
+        "cpu_usage_percent": null,
+        "memory_usage_mb": null,
+        "restart_count": 0
+      }
+    },
+    "metrics": {
+      "availability": 0.8591549295774648,
+      "p95_latency_ms": 2.93,
+      "error_rate": 0.14084507042253525,
+      "probe_count": 71,
+      "success_count": 61,
+      "failure_count": 10,
+      "error_rate_denominator": "all measured in-cluster probe attempts during baseline, experiment, and recovery; setup/readiness excluded",
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "restart_count": 0
+    },
+    "source": {
+      "real_execution_observed": true,
+      "http_observation_available": true,
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": null
+}

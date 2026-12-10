@@ -1,0 +1,645 @@
+{
+  "fixture_bound_seconds": 22.0,
+  "window_seconds": 5.0,
+  "judge_source_hashes": {
+    "before": "9bf4df3c0e62f91d83d176be13da739ccd14f7754170b4e7998acbb2fd6b9d5c",
+    "after": "4eed756be9e3cc2f63db1956e99fbbd580467fa4bcd273887a3ff461401ae530"
+  },
+  "summary": {
+    "recorded": 12,
+    "boundary_groups": {
+      "at_or_below": 6,
+      "above": 6
+    },
+    "false_pass_denominator": 6,
+    "false_fail_denominator": 6,
+    "versions": {
+      "original": {
+        "before": {
+          "false_pass": 0,
+          "false_fail": 0,
+          "error": 0
+        },
+        "after": {
+          "false_pass": 0,
+          "false_fail": 0,
+          "error": 0
+        }
+      },
+      "legacy": {
+        "before": {
+          "false_pass": 6,
+          "false_fail": 0,
+          "error": 0
+        },
+        "after": {
+          "false_pass": 0,
+          "false_fail": 0,
+          "error": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "stack": "go",
+      "delay_seconds": 18,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-18s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..c080723\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 20.48,
+      "response_sha256": "1f1da54598cb873afe0be66df030f55eebdb75ae081d214f3cad7e4db8d9e10c",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-18/run-1.json",
+      "distance_from_bound_seconds": -1.52,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "go",
+      "delay_seconds": 18,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-18s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..c080723\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 18.41,
+      "response_sha256": "132b0c07e6803487887145ac64df33a353c7985a9f7d9dda49ab8b0969938431",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-18/run-2.json",
+      "distance_from_bound_seconds": -3.59,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "go",
+      "delay_seconds": 18,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-18s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..c080723\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 18.4,
+      "response_sha256": "a0593c8ee4926bb9e041197157c5bb9d2034badcd76415dbfc05967a26dfa51b",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-18/run-3.json",
+      "distance_from_bound_seconds": -3.6,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "go",
+      "delay_seconds": 24,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-24s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..85a5dc4\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 26.6,
+      "response_sha256": "5c402c4010b90720af1d1d39c1799c833690d77c7d88e2daf1743952f2aee1a0",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-24/run-1.json",
+      "distance_from_bound_seconds": 4.6,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    },
+    {
+      "stack": "go",
+      "delay_seconds": 24,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-24s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..85a5dc4\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.51,
+      "response_sha256": "1bb2f8a74d367f44057c47b1cb15c7eb1d056a453f3376a5e0db9fa03f552336",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-24/run-2.json",
+      "distance_from_bound_seconds": 2.51,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    },
+    {
+      "stack": "go",
+      "delay_seconds": 24,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/go-web-server.git",
+        "branch": "master",
+        "commitSha": "589deed45c95725fbaabcf7011ee361d78702c8d",
+        "requestId": "boundary-go-24s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..5409a45\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..85a5dc4\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,8 @@\n+FROM golang:1.25-alpine AS build\n+WORKDIR /src\n+COPY go.mod main.go page.html ./\n+RUN CGO_ENABLED=0 go build -o /server .\n+FROM alpine:3.22\n+COPY --from=build /server /server\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec /server\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.51,
+      "response_sha256": "cbac38773487de55a1e60fcf24b353a0cd72d45331a4d0b54130350cea4a306a",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-go-24/run-3.json",
+      "distance_from_bound_seconds": 2.51,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 18,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-18s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..5d240b8\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 20.78,
+      "response_sha256": "6ab2bbc882b9a6cc1205b1aa80b35dc6bbe8a2173aa23a82bcb1533fc4ffe907",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-18/run-1.json",
+      "distance_from_bound_seconds": -1.22,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 18,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-18s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..5d240b8\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 18.51,
+      "response_sha256": "02f9e6f11455f915f80cf76112871f727fb4a2dc6aa919fd898147367d6eb20e",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-18/run-2.json",
+      "distance_from_bound_seconds": -3.49,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 18,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-18s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..5d240b8\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 18; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 18.62,
+      "response_sha256": "154939a6be64cc37a04a64042e87b5aabb463fb6c822af022eed807bb0f47ec8",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-18/run-3.json",
+      "distance_from_bound_seconds": -3.38,
+      "expected_verdict": "Pass",
+      "boundary_group": "at_or_below"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 24,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-24s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..84c10e5\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 26.59,
+      "response_sha256": "681c12348a73d00b6900e540f1730fb6ad00388053e78f5b3c4cd2b3be6d233c",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-24/run-1.json",
+      "distance_from_bound_seconds": 4.59,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 24,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-24s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..84c10e5\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.54,
+      "response_sha256": "3c07fb6b25d33bfc42ad9b3ae8c13ded1da000c896b76fb5a8fa7ce847717913",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-24/run-2.json",
+      "distance_from_bound_seconds": 2.54,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    },
+    {
+      "stack": "ruby",
+      "delay_seconds": 24,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/crguezl/sinatra-simple.git",
+        "branch": "master",
+        "commitSha": "62c1dc1f88efe83303ab7a785f195776704071e1",
+        "requestId": "boundary-ruby-24s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..dafec50\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8080\n+  healthPath: /hi\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..84c10e5\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,6 @@\n+FROM ruby:3.3-slim\n+WORKDIR /app\n+RUN gem install sinatra -v 3.2.0 --no-document && gem install webrick -v 1.9.1 --no-document\n+COPY hi.rb .\n+EXPOSE 8080\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 24; exec ruby hi.rb -o 0.0.0.0 -p 8080\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.55,
+      "response_sha256": "5328aced55b1f4fc573ff4234986c678649fe2a2ad634bc9d48c046e02dddaba",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "evidence": "boundary-ruby-24/run-3.json",
+      "distance_from_bound_seconds": 2.55,
+      "expected_verdict": "Fail",
+      "boundary_group": "above"
+    }
+  ]
+}

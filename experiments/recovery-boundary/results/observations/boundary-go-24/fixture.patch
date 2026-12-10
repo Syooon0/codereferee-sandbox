@@ -1,0 +1,27 @@
+diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml
+new file mode 100644
+index 0000000..5409a45
+--- /dev/null
++++ b/.codereferee/validation.yaml
+@@ -0,0 +1,7 @@
++version: 1
++service:
++  dockerfile: Dockerfile
++  buildContext: .
++  port: 8080
++  healthPath: /
++  replicas: 1
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..85a5dc4
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,8 @@
++FROM golang:1.25-alpine AS build
++WORKDIR /src
++COPY go.mod main.go page.html ./
++RUN CGO_ENABLED=0 go build -o /server .
++FROM alpine:3.22
++COPY --from=build /server /server
++EXPOSE 8080
++ENTRYPOINT ["/bin/sh", "-c", "sleep 24; exec /server"]
