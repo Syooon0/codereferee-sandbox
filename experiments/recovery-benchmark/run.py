@@ -46,7 +46,11 @@ def make_patch(repo, stack, delay):
             command = ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
             port, endpoint = 8000, "/health"
         else:
-            base = "FROM node:22-bookworm-slim\nWORKDIR /app\nCOPY package.json yarn.lock ./\nRUN corepack enable && yarn install --frozen-lockfile --production\nCOPY app.js ."
+            package_path = repo / "package.json"
+            package = json.loads(package_path.read_text())
+            package["packageManager"] = "npm@10.9.2"
+            package_path.write_text(json.dumps(package, indent=2) + "\n")
+            base = "FROM node:22-bookworm-slim\nWORKDIR /app\nCOPY package.json yarn.lock ./\nRUN npm install --omit=dev\nCOPY app.js ."
             command = ["node", "app.js"]
             port, endpoint = 3001, "/"
         startup = f"sleep {delay}; exec {shlex.join(command)}"
@@ -62,7 +66,7 @@ def make_patch(repo, stack, delay):
     git(repo, "add", "--intent-to-add", "--", "Dockerfile")
     if stack != "quickbyte":
         git(repo, "add", "--intent-to-add", "--", ".codereferee/validation.yaml")
-    return git(repo, "diff", "--", "Dockerfile", ".codereferee/validation.yaml")
+    return git(repo, "diff", "--", "Dockerfile", ".codereferee/validation.yaml", "package.json")
 
 
 def wait_for_health():

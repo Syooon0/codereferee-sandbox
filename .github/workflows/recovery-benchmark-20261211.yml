@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stack: [quickbyte, fastapi, express]
+        stack: ${{ fromJSON(contains(github.event.head_commit.message, '[express-only]') && '["express"]' || '["quickbyte","fastapi","express"]') }}
         delay: [0, 65]
     name: ${{ matrix.stack }} / ${{ matrix.delay }}s startup delay
     env:
