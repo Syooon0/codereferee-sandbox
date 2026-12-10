@@ -1,0 +1,52 @@
+name: Recovery benchmark (2026-12-11)
+
+on:
+  push:
+    branches: [codex/recovery-benchmark-20261211]
+    paths:
+      - .github/workflows/recovery-benchmark-20261211.yml
+      - experiments/recovery-benchmark/run.py
+
+permissions:
+  contents: read
+
+jobs:
+  pod-delete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [quickbyte, fastapi, express]
+        delay: [0, 65]
+    name: ${{ matrix.stack }} / ${{ matrix.delay }}s startup delay
+    env:
+      STACK: ${{ matrix.stack }}
+      STARTUP_DELAY: ${{ matrix.delay }}
+      CODEREFEREE_PYTHON: ${{ github.workspace }}/.venv/bin/python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Start isolated Sandbox and run three Pod deletions
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          source scripts/bootstrap_local.sh recovery-benchmark
+          "$CODEREFEREE_PYTHON" -m uvicorn app.main:app --host 127.0.0.1 --port 8100 > "$RUNNER_TEMP/sandbox-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          "$CODEREFEREE_PYTHON" experiments/recovery-benchmark/run.py "$STACK" "$STARTUP_DELAY"
+      - name: Upload structured experiment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ matrix.stack }}-${{ matrix.delay }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
