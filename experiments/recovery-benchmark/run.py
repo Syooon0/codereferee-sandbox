@@ -112,8 +112,8 @@ def evidence_from_response(raw):
     }
 
 
-def main(stack, delay):
-    owner_repo, branch, commit = REPOSITORIES[stack]
+def run_trials(stack, delay, target, fixture_patch, prefix):
+    owner_repo, branch, commit = target
     url = f"https://github.com/{owner_repo}.git"
     evidence = Path("evidence")
     evidence.mkdir(exist_ok=True)
@@ -123,14 +123,14 @@ def main(stack, delay):
         git(repo, "init", "-q")
         git(repo, "fetch", "-q", "--depth", "1", url, commit)
         git(repo, "checkout", "-q", "--detach", commit)
-        patch = make_patch(repo, stack, delay)
+        patch = fixture_patch(repo, stack, delay)
         (evidence / "fixture.patch").write_text(patch)
     for repeat in range(1, 4):
         request = {
             "repositoryUrl": url,
             "branch": branch,
             "commitSha": commit,
-            "requestId": f"benchmark-{stack}-{delay}s-{repeat}",
+            "requestId": f"{prefix}-{stack}-{delay}s-{repeat}",
             "chaosMode": "litmus_pod_delete",
             "deploymentProfile": "quickbyte-demo" if stack == "quickbyte" else None,
             "patchDiff": patch,
@@ -155,4 +155,5 @@ def main(stack, delay):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    stack, delay = sys.argv[1:]
+    run_trials(stack, int(delay), REPOSITORIES[stack], make_patch, "benchmark")

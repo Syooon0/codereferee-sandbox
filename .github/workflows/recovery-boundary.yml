@@ -1,0 +1,52 @@
+name: Recovery boundary experiment
+
+on:
+  push:
+    branches: [codex/recovery-boundary-20261211]
+    paths:
+      - .github/workflows/recovery-boundary.yml
+      - experiments/recovery-boundary/run_boundary.py
+
+permissions:
+  contents: read
+
+jobs:
+  pod-delete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [go, ruby]
+        delay: [18, 24]
+    name: ${{ matrix.stack }} / ${{ matrix.delay }}s startup delay
+    env:
+      STACK: ${{ matrix.stack }}
+      STARTUP_DELAY: ${{ matrix.delay }}
+      CODEREFEREE_PYTHON: ${{ github.workspace }}/.venv/bin/python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Start isolated Sandbox and run three Pod deletions
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          source scripts/bootstrap_local.sh recovery-boundary
+          "$CODEREFEREE_PYTHON" -m uvicorn app.main:app --host 127.0.0.1 --port 8100 > "$RUNNER_TEMP/sandbox-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          PYTHONPATH="$GITHUB_WORKSPACE/experiments/recovery-benchmark" "$CODEREFEREE_PYTHON" experiments/recovery-boundary/run_boundary.py "$STACK" "$STARTUP_DELAY"
+      - name: Upload structured experiment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boundary-${{ matrix.stack }}-${{ matrix.delay }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
