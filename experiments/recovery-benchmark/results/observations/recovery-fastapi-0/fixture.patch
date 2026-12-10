@@ -1,0 +1,26 @@
+diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml
+new file mode 100644
+index 0000000..492a447
+--- /dev/null
++++ b/.codereferee/validation.yaml
+@@ -0,0 +1,7 @@
++version: 1
++service:
++  dockerfile: Dockerfile
++  buildContext: .
++  port: 8000
++  healthPath: /health
++  replicas: 1
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..2e9e2e0
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,7 @@
++FROM python:3.11-slim
++WORKDIR /app
++COPY requirements.txt .
++RUN pip install --no-cache-dir -r requirements.txt
++COPY app.py .
++EXPOSE 8000
++ENTRYPOINT ["/bin/sh", "-c", "sleep 0; exec uvicorn app:app --host 0.0.0.0 --port 8000"]

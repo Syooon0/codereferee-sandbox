@@ -1,0 +1,106 @@
+{
+  "stack": "quickbyte",
+  "delay_seconds": 0,
+  "repeat": 1,
+  "request": {
+    "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+    "branch": "main",
+    "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+    "requestId": "benchmark-quickbyte-0s-1",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": "quickbyte-demo",
+    "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..c5587b6 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec java -jar /app/app.jar\"]\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "407ede172bb7d444298ce16284fc9a7ef34d5699b34e13d6c223e3a64621360b",
+  "http_evidence_only": {
+    "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+    "schemaVersion": "chaos-v1",
+    "observationStatus": "observed",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMillis": 302128,
+    "infraError": null,
+    "chaosMode": "litmus_pod_delete",
+    "probeTransport": "in_cluster_http",
+    "serviceCheckAttempted": true,
+    "chaos_observation": {
+      "type": "pod_delete",
+      "kill_method": "litmus_pod_delete",
+      "recovered": true,
+      "started_at": "2026-12-10T15:20:49.405888Z",
+      "recovered_at": "2026-12-10T15:22:25.210463Z",
+      "recovery_seconds": 26.9,
+      "recovery_measurement": "first_failed_http_request_to_first_success_after_last_failure; 0 when no HTTP outage was sampled",
+      "target_configuration": {
+        "replicas": 1,
+        "readiness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 5,
+          "timeout_seconds": 2,
+          "failure_threshold": 12,
+          "success_threshold": 1
+        },
+        "liveness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 10,
+          "timeout_seconds": 2,
+          "failure_threshold": 3,
+          "success_threshold": 1
+        },
+        "startup_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 5,
+          "timeout_seconds": 2,
+          "failure_threshold": 30,
+          "success_threshold": 1
+        },
+        "termination_grace_period_seconds": 30
+      },
+      "target_pod_uid": "6422e6df-c84f-4e4a-a98c-b62ea3eba669",
+      "replacement_pod_uid": "fc36175e-9351-41fa-b87e-ed931a5b8b08",
+      "abort_condition": {
+        "triggered": false,
+        "reason": null
+      },
+      "experiment_duration_seconds": 95.96
+    },
+    "baseline": {
+      "metrics": {
+        "availability": 1.0,
+        "p95_latency_ms": 51.8,
+        "error_rate": 0.0,
+        "probe_count": 20,
+        "success_count": 20,
+        "failure_count": 0,
+        "error_rate_denominator": "baseline in-cluster probe attempts only; setup/readiness excluded",
+        "cpu_usage_percent": null,
+        "memory_usage_mb": null,
+        "restart_count": 0
+      }
+    },
+    "metrics": {
+      "availability": 0.8194444444444444,
+      "p95_latency_ms": 36.93,
+      "error_rate": 0.18055555555555558,
+      "probe_count": 72,
+      "success_count": 59,
+      "failure_count": 13,
+      "error_rate_denominator": "all measured in-cluster probe attempts during baseline, experiment, and recovery; setup/readiness excluded",
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "restart_count": 0
+    },
+    "source": {
+      "real_execution_observed": true,
+      "http_observation_available": true,
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": null
+}

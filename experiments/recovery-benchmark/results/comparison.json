@@ -1,0 +1,858 @@
+{
+  "base_judge_commit": "6acc098f485c948b6badad18c75229cc9ff8e9d6",
+  "judge_source_hashes": {
+    "before": "9bf4df3c0e62f91d83d176be13da739ccd14f7754170b4e7998acbb2fd6b9d5c",
+    "after": "4eed756be9e3cc2f63db1956e99fbbd580467fa4bcd273887a3ff461401ae530"
+  },
+  "startup_allowance_seconds": 10.0,
+  "schema_transform": "Rename chaos_observation.target_configuration to workload",
+  "summary": {
+    "planned": 18,
+    "recorded": 18,
+    "outcomes": {
+      "within_bound": 9,
+      "exceeded_bound": 9
+    },
+    "false_pass_denominator": 9,
+    "false_pass_count": {
+      "original": {
+        "before": 0,
+        "after": 0
+      },
+      "legacy": {
+        "before": 9,
+        "after": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "stack": "express",
+      "delay_seconds": 0,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-0s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..3d81778\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 2.07,
+      "response_sha256": "df265003d9070546d4e2e47c8a75d11461bce6c1dd7f80c4593366d8a2e1c0c7",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "express",
+      "delay_seconds": 0,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-0s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..3d81778\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 0.0,
+      "response_sha256": "cbd0542783671afdd540446acd330b80ecab0368eda45fbfbe2d539103d17d8b",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "express",
+      "delay_seconds": 0,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-0s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..3d81778\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 0.0,
+      "response_sha256": "df23b2ba5e30aebbdf8da6b48cd18816f06f52d96038878598775c909eda1924",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "express",
+      "delay_seconds": 65,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-65s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..0cf2336\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 66.13,
+      "response_sha256": "4b1fdf105deb14653ebd5b264f23ef61aae106a1d5026d397830e4e593f5b58e",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "express",
+      "delay_seconds": 65,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-65s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..0cf2336\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 66.12,
+      "response_sha256": "8989c300eaf93915c67fbebbceec17c83a4008a407d65bb3177a9645c2fd4337",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "express",
+      "delay_seconds": 65,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+        "branch": "main",
+        "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+        "requestId": "benchmark-express-65s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..0cf2336\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 64.12,
+      "response_sha256": "3c5e3428884a206997aca84d509bf36ac3f78c926f5d7e2fd9afd622d465b3fb",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 0,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-0s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..2e9e2e0\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 4.55,
+      "response_sha256": "d0429b10d7a294641c83680a73f8820a77bf0f24cf9453cb620d811d86fe086f",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 0,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-0s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..2e9e2e0\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 2.05,
+      "response_sha256": "8af77b131413c009761a94abcb84d2489c6b46d1341bb8c9a5bde2d6b14830cb",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 0,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-0s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..2e9e2e0\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 2.05,
+      "response_sha256": "03d5c73cb970754705ade8037ae6f9121eb9dd0b9e567a54ee092355a5b33277",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 65,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-65s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..d09fce6\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 65.4,
+      "response_sha256": "9952377a2dcbddd83385f379f755c6f9f24dd39dee40f7a40800c502dbcdc6ba",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 65,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-65s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..d09fce6\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 65.39,
+      "response_sha256": "0cca7cfbb4673dbe51563cfd22776da3f1703e5a2a28979f304354b5b36424c1",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "fastapi",
+      "delay_seconds": 65,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+        "branch": "healthy-fastapi",
+        "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+        "requestId": "benchmark-fastapi-65s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": null,
+        "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..d09fce6\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 65.4,
+      "response_sha256": "d6365f4f34ce2fc436b2a855eac180980714ec8ced44c5ed806f1ceacb1fe801",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 22.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 22.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 0,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-0s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..c5587b6 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 26.9,
+      "response_sha256": "407ede172bb7d444298ce16284fc9a7ef34d5699b34e13d6c223e3a64621360b",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 0,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-0s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..c5587b6 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.93,
+      "response_sha256": "f19934df4955d0f15360a66259cc8eb8db771150b67bffcd613dd8d753888888",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 0,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-0s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..c5587b6 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 24.92,
+      "response_sha256": "57d76929fd95d59c7d10c13270050d085f40d7e8023ad886cbfa0ccb18327b43",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "within_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": 45.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 65,
+      "repeat": 1,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-65s-1",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..6ebd99c 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 95.52,
+      "response_sha256": "7da2c66065f24e10698cba2886d0609860dea218ca75385da283b2a88f6c9a6f",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 65,
+      "repeat": 2,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-65s-2",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..6ebd99c 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 95.2,
+      "response_sha256": "6fdb1ef71c1251bc97e26629d7709dde39aa10bfae5010ca8b4f7da0d8cbfdbe",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      }
+    },
+    {
+      "stack": "quickbyte",
+      "delay_seconds": 65,
+      "repeat": 3,
+      "request": {
+        "repositoryUrl": "https://github.com/phdcoco/QuickByte_Demo.git",
+        "branch": "main",
+        "commitSha": "d1c5c5edd86791bcec3ccbf93abde42d6778c3c3",
+        "requestId": "benchmark-quickbyte-65s-3",
+        "chaosMode": "litmus_pod_delete",
+        "deploymentProfile": "quickbyte-demo",
+        "patchDiff": "diff --git a/Dockerfile b/Dockerfile\nindex 72e5341..6ebd99c 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre\n WORKDIR /app\n COPY --from=build /workspace/build/libs/*.jar app.jar\n EXPOSE 8080\n-ENTRYPOINT [\"java\", \"-jar\", \"/app/app.jar\"]\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec java -jar /app/app.jar\"]\n",
+        "deadlineSeconds": 950
+      },
+      "observation_status": "observed",
+      "recovery_seconds": 89.01,
+      "response_sha256": "6899adcb97a92ccc5cfd5df1531b10abb0df0e868ff0202a00c8fead757e9fe8",
+      "failed_step": null,
+      "infrastructure_error": null,
+      "outcome": "exceeded_bound",
+      "bound_seconds": 45.0,
+      "original": {
+        "before": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      },
+      "legacy": {
+        "before": {
+          "verdict": "Pass",
+          "category": "chaos_recovered_within_budget",
+          "bound_seconds": null
+        },
+        "after": {
+          "verdict": "Fail",
+          "category": "chaos_recovery_exceeds_expected_bound",
+          "bound_seconds": 45.0
+        }
+      }
+    }
+  ]
+}

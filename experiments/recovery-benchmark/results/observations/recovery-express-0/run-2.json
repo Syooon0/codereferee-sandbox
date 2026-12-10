@@ -1,0 +1,99 @@
+{
+  "stack": "express",
+  "delay_seconds": 0,
+  "repeat": 2,
+  "request": {
+    "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+    "branch": "main",
+    "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+    "requestId": "benchmark-express-0s-2",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": null,
+    "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..3d81778\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN npm install --omit=dev\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec node app.js\"]\ndiff --git a/package.json b/package.json\nindex 43954fe..b9b9b75 100644\n--- a/package.json\n+++ b/package.json\n@@ -12,5 +12,6 @@\n   },\n   \"dependencies\": {\n     \"express\": \"^5.0.0\"\n-  }\n+  },\n+  \"packageManager\": \"npm@10.9.2\"\n }\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "cbd0542783671afdd540446acd330b80ecab0368eda45fbfbe2d539103d17d8b",
+  "http_evidence_only": {
+    "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+    "schemaVersion": "chaos-v1",
+    "observationStatus": "observed",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMillis": 149849,
+    "infraError": null,
+    "chaosMode": "litmus_pod_delete",
+    "probeTransport": "in_cluster_http",
+    "serviceCheckAttempted": true,
+    "chaos_observation": {
+      "type": "pod_delete",
+      "kill_method": "litmus_pod_delete",
+      "recovered": true,
+      "started_at": "2026-12-10T15:23:41.933526Z",
+      "recovered_at": "2026-12-10T15:25:04.258318Z",
+      "recovery_seconds": 0.0,
+      "recovery_measurement": "first_failed_http_request_to_first_success_after_last_failure; 0 when no HTTP outage was sampled",
+      "target_configuration": {
+        "replicas": 1,
+        "readiness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 3,
+          "success_threshold": 1
+        },
+        "liveness_probe": null,
+        "startup_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 90,
+          "success_threshold": 1
+        },
+        "termination_grace_period_seconds": 10
+      },
+      "target_pod_uid": "a2278afa-9f65-4e85-85fa-216894e51379",
+      "replacement_pod_uid": "a9e09e7f-20d4-4d37-9fbe-f3033f5caa45",
+      "abort_condition": {
+        "triggered": false,
+        "reason": null
+      },
+      "experiment_duration_seconds": 82.46
+    },
+    "baseline": {
+      "metrics": {
+        "availability": 1.0,
+        "p95_latency_ms": 2.05,
+        "error_rate": 0.0,
+        "probe_count": 20,
+        "success_count": 20,
+        "failure_count": 0,
+        "error_rate_denominator": "baseline in-cluster probe attempts only; setup/readiness excluded",
+        "cpu_usage_percent": null,
+        "memory_usage_mb": null,
+        "restart_count": 0
+      }
+    },
+    "metrics": {
+      "availability": 1.0,
+      "p95_latency_ms": 15.8,
+      "error_rate": 0.0,
+      "probe_count": 66,
+      "success_count": 66,
+      "failure_count": 0,
+      "error_rate_denominator": "all measured in-cluster probe attempts during baseline, experiment, and recovery; setup/readiness excluded",
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "restart_count": 0
+    },
+    "source": {
+      "real_execution_observed": true,
+      "http_observation_available": true,
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": null
+}

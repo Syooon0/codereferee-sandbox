@@ -1,0 +1,15 @@
+diff --git a/ai-core/app/agents/nodes.py b/ai-core/app/agents/nodes.py
+index 9f10333..94dac90 100644
+--- a/ai-core/app/agents/nodes.py
++++ b/ai-core/app/agents/nodes.py
+@@ -701,7 +701,9 @@ def _expected_recovery_bound(observation: dict[str, object]) -> float | None:
+     force 삭제는 grace를 기다리지 않는다. 설정이 없으면 None을 돌려 이 규칙을 건너뛴다.
+     근거 없는 상한으로 Fail을 내면 안 된다.
+     """
+-    config = chaos_target_configuration(observation)
++    config = observation.get("target_configuration", observation.get("workload"))
++    if not isinstance(config, dict):
++        return None
+     probe = config.get("readiness_probe")
+     if not isinstance(probe, dict):
+         return None

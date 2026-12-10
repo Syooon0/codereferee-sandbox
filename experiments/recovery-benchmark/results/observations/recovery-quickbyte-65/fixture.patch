@@ -1,0 +1,10 @@
+diff --git a/Dockerfile b/Dockerfile
+index 72e5341..6ebd99c 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -9,4 +9,4 @@ FROM eclipse-temurin:17-jre
+ WORKDIR /app
+ COPY --from=build /workspace/build/libs/*.jar app.jar
+ EXPOSE 8080
+-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
++ENTRYPOINT ["/bin/sh", "-c", "sleep 65; exec java -jar /app/app.jar"]

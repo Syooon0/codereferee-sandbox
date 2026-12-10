@@ -1,0 +1,99 @@
+{
+  "stack": "fastapi",
+  "delay_seconds": 65,
+  "repeat": 1,
+  "request": {
+    "repositoryUrl": "https://github.com/CodeReferee-Team/codereferee-chaos-demo.git",
+    "branch": "healthy-fastapi",
+    "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+    "requestId": "benchmark-fastapi-65s-1",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": null,
+    "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..492a447\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 8000\n+  healthPath: /health\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..d09fce6\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM python:3.11-slim\n+WORKDIR /app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8000\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 65; exec uvicorn app:app --host 0.0.0.0 --port 8000\"]\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "9952377a2dcbddd83385f379f755c6f9f24dd39dee40f7a40800c502dbcdc6ba",
+  "http_evidence_only": {
+    "commitSha": "0cff43ba266821400a2b55f46e8857db768acc02",
+    "schemaVersion": "chaos-v1",
+    "observationStatus": "observed",
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMillis": 244408,
+    "infraError": null,
+    "chaosMode": "litmus_pod_delete",
+    "probeTransport": "in_cluster_http",
+    "serviceCheckAttempted": true,
+    "chaos_observation": {
+      "type": "pod_delete",
+      "kill_method": "litmus_pod_delete",
+      "recovered": true,
+      "started_at": "2026-12-10T15:19:58.284404Z",
+      "recovered_at": "2026-12-10T15:21:38.805466Z",
+      "recovery_seconds": 65.4,
+      "recovery_measurement": "first_failed_http_request_to_first_success_after_last_failure; 0 when no HTTP outage was sampled",
+      "target_configuration": {
+        "replicas": 1,
+        "readiness_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 3,
+          "success_threshold": 1
+        },
+        "liveness_probe": null,
+        "startup_probe": {
+          "type": "http_get",
+          "initial_delay_seconds": null,
+          "period_seconds": 2,
+          "timeout_seconds": 2,
+          "failure_threshold": 90,
+          "success_threshold": 1
+        },
+        "termination_grace_period_seconds": 10
+      },
+      "target_pod_uid": "50b3ba45-104f-4b0f-b591-3b256f090e8e",
+      "replacement_pod_uid": "2e35f9b0-95f4-42c0-98ea-6662b71314ce",
+      "abort_condition": {
+        "triggered": false,
+        "reason": null
+      },
+      "experiment_duration_seconds": 100.64
+    },
+    "baseline": {
+      "metrics": {
+        "availability": 1.0,
+        "p95_latency_ms": 2.31,
+        "error_rate": 0.0,
+        "probe_count": 20,
+        "success_count": 20,
+        "failure_count": 0,
+        "error_rate_denominator": "baseline in-cluster probe attempts only; setup/readiness excluded",
+        "cpu_usage_percent": null,
+        "memory_usage_mb": null,
+        "restart_count": 0
+      }
+    },
+    "metrics": {
+      "availability": 0.5733333333333334,
+      "p95_latency_ms": 3.32,
+      "error_rate": 0.42666666666666664,
+      "probe_count": 75,
+      "success_count": 43,
+      "failure_count": 32,
+      "error_rate_denominator": "all measured in-cluster probe attempts during baseline, experiment, and recovery; setup/readiness excluded",
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "restart_count": 0
+    },
+    "source": {
+      "real_execution_observed": true,
+      "http_observation_available": true,
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": null
+}

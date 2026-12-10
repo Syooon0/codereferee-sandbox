@@ -1,0 +1,34 @@
+{
+  "stack": "express",
+  "delay_seconds": 0,
+  "repeat": 2,
+  "request": {
+    "repositoryUrl": "https://github.com/render-examples/express-hello-world.git",
+    "branch": "main",
+    "commitSha": "039c34770852fb07cef7f9f0f8534c5de408b207",
+    "requestId": "benchmark-express-0s-2",
+    "chaosMode": "litmus_pod_delete",
+    "deploymentProfile": null,
+    "patchDiff": "diff --git a/.codereferee/validation.yaml b/.codereferee/validation.yaml\nnew file mode 100644\nindex 0000000..1e60250\n--- /dev/null\n+++ b/.codereferee/validation.yaml\n@@ -0,0 +1,7 @@\n+version: 1\n+service:\n+  dockerfile: Dockerfile\n+  buildContext: .\n+  port: 3001\n+  healthPath: /\n+  replicas: 1\ndiff --git a/Dockerfile b/Dockerfile\nnew file mode 100644\nindex 0000000..0e92e11\n--- /dev/null\n+++ b/Dockerfile\n@@ -0,0 +1,7 @@\n+FROM node:22-bookworm-slim\n+WORKDIR /app\n+COPY package.json yarn.lock ./\n+RUN corepack enable && yarn install --frozen-lockfile --production\n+COPY app.js .\n+EXPOSE 3001\n+ENTRYPOINT [\"/bin/sh\", \"-c\", \"sleep 0; exec node app.js\"]\n",
+    "deadlineSeconds": 950
+  },
+  "response_sha256": "d2a5ff931dfa62ade9c7e304d97da8d73b479139a284deff9eb01727e44f986a",
+  "http_evidence_only": {
+    "schemaVersion": "sandbox-result.v1",
+    "observationStatus": "observed",
+    "exitCode": 89,
+    "timedOut": false,
+    "durationMillis": 433,
+    "infraError": null,
+    "serviceCheckAttempted": false,
+    "chaos_observation": {},
+    "baseline": {},
+    "metrics": {},
+    "source": {
+      "execution_cleanup": {
+        "complete": true
+      }
+    }
+  },
+  "failed_step": "verify"
+}
